@@ -1,0 +1,44 @@
+type User @table {
+  username: String!
+  email: String!
+  createdAt: Timestamp!
+  displayName: String
+  photoUrl: String
+}
+
+type Note @table {
+  title: String!
+  content: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  isImportant: Boolean
+  isFavorite: Boolean
+  user: User
+  notebook: Notebook
+}
+
+type Tag @table {
+  name: String!
+  createdAt: Timestamp!
+}
+
+type NoteTag @table(key: ["note", "tag"]) {
+  createdAt: Timestamp!
+  note: Note!
+  tag: Tag!
+}
+
+type Notebook @table {
+  name: String!
+  createdAt: Timestamp!
+  updatedAt: Timestamp!
+  description: String
+  user: User
+}
+
+type NoteRelationship @table(key: ["sourceNote", "targetNote"]) {
+  type: String!
+  createdAt: Timestamp!
+  sourceNote: Note!
+  targetNote: Note!
+}
